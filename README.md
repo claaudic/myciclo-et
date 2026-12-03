@@ -75,6 +75,21 @@ myCiclo es una app nativa en **Kotlin con Jetpack Compose**, con arquitectura **
 - Endpoints: `POST /auth/login`, CRUD de `/preguntas` y `/guias`. Leer es público; crear, editar y eliminar requiere token **JWT** (contraseñas con BCrypt).
 - Desplegado en **AWS EC2** y probado con una colección de **Postman**.
 
+### Pruebas de la API con Postman
+
+El microservicio se probó con una colección de **Postman** de 25 peticiones y **47 pruebas**, ejecutada con el Runner contra el servidor en AWS. Las peticiones se ordenan en 6 carpetas:
+
+| Carpeta | Qué comprueba |
+|---|---|
+| Diagnóstico y login | Que el backend responda y que el login entregue el token JWT, con clave incorrecta (401) y datos inválidos (400) |
+| Guías y Preguntas: lectura pública | Listar sin token (200) y buscar un id que no existe (404) |
+| Guías y Preguntas: CRUD administrador | Crear sin token (401), crear con datos inválidos (400), y crear (201), leer, editar (200) y eliminar (204) con token |
+| Errores adicionales | Editar algo que no existe (404), id no numérico (400) y documentación Swagger (200) |
+
+El token del login se guarda en una variable de la colección y se usa en las peticiones que lo necesitan. Los registros de prueba se eliminan al final, así la base queda igual que antes.
+
+![Colección Postman: 47 pruebas en verde](docs/capturas/postman-47-pruebas.png)
+
 ### Calidad
 
 - Reglas del ciclo, ventana EVA, estimación del período y mensajes de Evita como **funciones puras** en `utils/`, probadas con **JUnit**.
