@@ -8,6 +8,8 @@ Aplicación Android para que cada usuaria registre su ciclo menstrual y, si quie
 
 🎬 **Video de la app (1:59):** [`docs/video/myciclo-demo.mp4`](docs/video/myciclo-demo.mp4)
 
+https://github.com/user-attachments/assets/95e4572e-307c-43e0-9934-3ee80189de66
+
 ## Integrantes
 
 - Claudia Cardoza
